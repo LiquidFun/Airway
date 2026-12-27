@@ -23,13 +23,17 @@ adjacent_6 = _adjacent(np.array([0, 0, 0]), False)
 adjacent_26 = _adjacent(np.array([0, 0, 0]), True)
 
 
-def adjacent(coord, moore_neighborhood=False):
+def adjacent(coord, moore_neighborhood=False, shape=None):
     """Returns a numpy array of adjacent coordinates to the given coordinate
 
     By default von Neumann neighborhood which returns only coordinates sharing a face (6 coordinates)
-    Moore neighborhood returns all adjacent coordinates sharing a at least a vertex (26 coordinates)
+    Moore neighborhood returns all adjacent coordinates sharing at least a vertex (26 coordinates).
+    Pass the volume shape to exclude neighbors outside its bounds.
     """
-    return coord + (adjacent_26 if moore_neighborhood else adjacent_6)
+    neighbors = coord + (adjacent_26 if moore_neighborhood else adjacent_6)
+    if shape is not None and any(i <= 0 or i >= n - 1 for i, n in zip(coord, shape)):
+        neighbors = neighbors[((neighbors >= 0) & (neighbors < shape)).all(axis=1)]
+    return neighbors
 
 
 def get_numpy_sphere(radius, hollow=False):

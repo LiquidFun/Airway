@@ -85,7 +85,7 @@ def traverse_skeleton():
         if vis_count % 10000 == 0:
             print(vis_count)
         next_count = 0
-        for adj in adjacent(curr, moore_neighborhood=True):
+        for adj in adjacent(curr, moore_neighborhood=True, shape=skeleton.shape):
             x, y, z = adj
 
             # Iterate over bronchus
@@ -130,7 +130,7 @@ def get_distance_in_model_from_skeleton(visited: Dict[Coordinate, int]):
         origin[coord] = coord
     while not bfs_queue.empty():
         curr = bfs_queue.get()
-        for adj in map(tuple, adjacent(curr)):
+        for adj in map(tuple, adjacent(curr, shape=model.shape)):
             if model[adj] == 1:
                 if adj in origin:
                     if distance(origin[curr], adj) >= distance(origin[adj], adj):
